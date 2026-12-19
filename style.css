@@ -5,8 +5,9 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:'Lora',Georgia,serif;font-size:1.05rem;line-height:1.8;color:var(--blue);background:url(assets/paper.png),var(--cream);min-height:100vh}
 .d{position:fixed;pointer-events:none;z-index:0;height:auto}
 .wash-tl{top:0;left:0;width:min(62vw,800px)}.wash-r{right:0;top:30vh;width:min(48vw,620px)}
-.gold-tr{top:0;right:0;width:min(34vw,420px)}.gold-l{left:0;top:32vh;width:min(20vw,260px)}
-.gold-br{right:0;bottom:0;width:min(30vw,380px)}.gold-bl{left:0;bottom:0;width:min(24vw,300px)}
+/* nhũ: mảnh nhỏ, thưa, chỉ tô điểm ở góc (tỉ lệ theo thiệp graduation) */
+.gold-tr{top:0;right:0;width:min(26vw,330px)}.gold-l{left:0;top:34vh;width:min(14vw,190px)}
+.gold-br{right:0;bottom:0;width:min(22vw,280px)}.gold-bl{left:0;bottom:0;width:min(15vw,190px)}
 .star-a{top:17vh;right:12vw;width:44px}.star-b{bottom:13vh;left:8vw;width:68px}
 a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 header,main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 28px}
@@ -40,6 +41,23 @@ input,textarea{width:100%;font:italic 1.05rem 'Lora',Georgia,serif;color:var(--b
 textarea{resize:vertical;min-height:110px}
 button{margin-top:1.6em;font:600 .8rem 'Lora',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--caps);background:transparent;border:1px solid var(--gold);padding:.85em 2em .85em 2.3em;cursor:pointer}
 button:hover{background:rgba(205,232,253,.6)}
+/* ===== Experience (đã gộp About) ===== */
+.hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:stretch;margin:0 0 20px}
+.hero .pic a{display:block;height:100%}
+.hero .pic img{height:100%;min-height:420px;object-fit:cover;object-position:50% 18%}
+.hero .side>.lead{margin-top:0}
+.hero h2{font-size:2.1rem;margin:.9em 0 .15em}
+.hero .entry{margin:0 0 8px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.duo h2{margin-top:.5em}
+.job{margin:0 0 46px}
+.job-main{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:start}
+.job.has-pic .job-main{grid-template-columns:minmax(0,1fr) 300px}
+.job .pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.skillrow .skills{margin:1em 0 0}
+.sub{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--slate);margin:.6em 0 .2em}
+.skillscerts{margin-bottom:46px}
 .hp{position:absolute;left:-9999px}
 #sent{font-style:italic;color:var(--slate)}
-@media(max-width:600px){.star-a,.star-b{display:none}.d{opacity:.8}nav{gap:2px 22px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.hero .pic{max-width:320px}.hero .pic img{height:auto;min-height:0}.job.has-pic .job-main{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){.star-a,.star-b{display:none}nav{gap:2px 22px}.duo{grid-template-columns:1fr}}
