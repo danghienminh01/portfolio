@@ -1,63 +1,94 @@
 /* ===== MÀU & FONT (lấy từ thiệp graduation): sửa ở đây để đổi toàn bộ trang ===== */
-:root{--cream:#fefaf0;--blue:#156dac;--caps:#196fac;--slate:#6a8ca5;--script:#7190a5;--gold:#b99c54}
+:root{--cream:#fefaf0;--blue:#156dac;--caps:#196fac;--slate:#6a8ca5;--script:#7190a5;--gold:#b99c54;
+--title:'Times New Roman',Times,'Liberation Serif',serif;   /* tên trang + tiêu đề các phần */
+--body:'Lora',Georgia,serif;                               /* nội dung */
+--col:360px;                                               /* cột ảnh trái, dùng chung cho mọi trang */
+--gap:clamp(32px,5vw,64px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Lora',Georgia,serif;font-size:1.05rem;line-height:1.8;color:var(--blue);background:url(assets/paper.png),var(--cream);min-height:100vh}
+body{margin:0;font-family:var(--body);font-size:1.05rem;line-height:1.75;color:var(--blue);background:url(assets/paper.png),var(--cream);min-height:100vh}
+/* hạt giấy phủ lên mọi họa tiết để nhũ / màu nước / sao hòa vào nền như thiệp */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(assets/paper.png);opacity:.45;mix-blend-mode:multiply}
+
+/* ===== họa tiết nền: nhỏ, thưa, ở các góc ===== */
 .d{position:fixed;pointer-events:none;z-index:0;height:auto}
-.wash-tl{top:0;left:0;width:min(62vw,800px)}.wash-r{right:0;top:30vh;width:min(48vw,620px)}
-/* nhũ: mảnh nhỏ, thưa, chỉ tô điểm ở góc (tỉ lệ theo thiệp graduation) */
-.gold-tr{top:0;right:0;width:min(26vw,330px)}.gold-l{left:0;top:34vh;width:min(14vw,190px)}
-.gold-br{right:0;bottom:0;width:min(22vw,280px)}.gold-bl{left:0;bottom:0;width:min(15vw,190px)}
-.star-a{top:17vh;right:12vw;width:44px}.star-b{bottom:13vh;left:8vw;width:68px}
+.wash-tl{top:0;left:0;width:min(62vw,800px);opacity:.8}.wash-r{right:0;top:30vh;width:min(48vw,620px);opacity:.75}
+.gold-tr{top:0;right:0;width:min(19vw,290px);opacity:.9}
+.gold-l{left:0;top:30vh;width:min(15vw,230px);opacity:.85}
+.gold-br{right:0;bottom:10vh;width:min(16vw,245px);opacity:.85}
+.gold-bl{left:0;bottom:0;width:min(24vw,370px);opacity:.85}
+.star-a{top:17vh;right:12vw;width:36px;opacity:.55}.star-b{bottom:13vh;left:8vw;width:56px;opacity:.55}
+
 a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-header,main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 28px}
+header,main{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 clamp(24px,5vw,72px)}
 header{padding-top:30px;text-align:center}
-.brand{font-family:'Great Vibes',cursive;font-size:2.7rem;line-height:1.1;text-decoration:none;color:var(--script)}
+.brand{font-family:var(--title);font-size:2.5rem;line-height:1.1;text-decoration:none;color:var(--script);letter-spacing:.01em}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin-top:10px}
 nav a{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--caps);padding:6px 0 6px .3em;border-bottom:1px solid transparent}
 nav a:hover,nav a[aria-current]{border-bottom-color:var(--gold)}
-main{padding-top:48px;padding-bottom:80px}
+main{padding-top:48px;padding-bottom:88px}
+.nw{white-space:nowrap}
 .sr{position:absolute;left:-9999px}
-h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.5rem;line-height:1.2;margin:1.4em 0 .3em;color:var(--script)}
-h3{font-size:1.1rem;font-weight:600;margin:0}
+
+/* chữ: không để dòng lẻ 1–2 chữ */
+p,li{text-wrap:pretty}
+h1,h2,h3,.lead{text-wrap:balance}
+h2{font-family:var(--title);font-weight:400;font-size:2.4rem;line-height:1.15;margin:1.5em 0 .35em;color:var(--script)}
+h3{font-size:1.1rem;font-weight:600;margin:0;line-height:1.5}
 p{margin:.5em 0}
-.lead{font-style:italic;font-size:1.12rem}
+.lead{font-style:italic;font-size:1.14rem;line-height:1.8;margin-top:0}
 .meta{font-style:italic;font-size:.95rem;color:var(--slate);margin:0}
-.row{display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin:0 0 56px}
-.row>.text{flex:1 1 340px}.row>.pic{flex:0 1 340px;max-width:100%}
-.row.top{align-items:flex-start}
-.pic a,.pic img{display:block;width:100%;height:auto}
-.pic.tall{flex-basis:300px}.row.flip{flex-direction:row-reverse}
-ul{margin:.4em 0 0;padding-left:1.15em}li{margin:.15em 0}
-.skills{margin-top:1em;font-style:italic;font-weight:600;color:var(--slate);font-size:.98rem}
+ul{margin:.4em 0 0;padding-left:1.15em}li{margin:.2em 0}
+.skills{margin-top:1.1em;font-style:italic;font-weight:600;color:var(--slate);font-size:.98rem}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:.4em 0 0;list-style:none}
 .tags li{margin:0;border:1px solid #dccb93;border-radius:999px;padding:1px 13px;font-size:.9rem;color:var(--slate);font-style:normal;background:rgba(254,250,240,.55)}
-.contact p{margin:.2em 0}.contact span{color:var(--slate);font-style:italic}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 44px}
 .entry{margin:0 0 30px}
-form{max-width:680px;margin:0}
-label{display:block;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);margin-top:1.1em}
-input,textarea{width:100%;font:italic 1.05rem 'Lora',Georgia,serif;color:var(--blue);background:transparent;border:0;border-bottom:1px solid var(--gold);padding:.45em 0;border-radius:0}
-textarea{resize:vertical;min-height:110px}
-button{margin-top:1.6em;font:600 .8rem 'Lora',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--caps);background:transparent;border:1px solid var(--gold);padding:.85em 2em .85em 2.3em;cursor:pointer}
-button:hover{background:rgba(205,232,253,.6)}
-/* ===== Experience (đã gộp About) ===== */
-.hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:stretch;margin:0 0 20px}
+
+/* ===== khung ảnh trái + nội dung phải (Home & Experience) ===== */
+.hero{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--gap);align-items:stretch;margin:0 0 24px}
 .hero .pic a{display:block;height:100%}
-.hero .pic img{height:100%;min-height:420px;object-fit:cover;object-position:50% 18%}
-.hero .side>.lead{margin-top:0}
+.hero .pic img{display:block;width:100%;height:100%;min-height:440px;object-fit:cover;object-position:50% 20%}
+.hero .side{min-width:0}
 .hero h2{font-size:2.1rem;margin:.9em 0 .15em}
 .hero .entry{margin:0 0 8px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
 .duo h2{margin-top:.5em}
-.job{margin:0 0 46px}
-.job-main{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:start}
-.job.has-pic .job-main{grid-template-columns:minmax(0,1fr) 300px}
-.job .pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.skillrow .skills{margin:1em 0 0}
-.sub{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--slate);margin:.6em 0 .2em}
-.skillscerts{margin-bottom:46px}
+
+/* ===== Home: liên hệ + form ===== */
+.contact{list-style:none;margin:1.3em 0 0;padding:0;display:grid;gap:12px}
+.contact li{display:flex;align-items:center;gap:14px;margin:0}
+.ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--blue);box-shadow:0 0 0 4px rgba(21,109,172,.1)}
+.ico svg{width:18px;height:18px}
+.contact a{text-decoration:none;border-bottom:1px solid rgba(185,156,84,.5)}
+.contact a:hover{border-bottom-color:var(--blue)}
+.hero-home h2{margin-top:1.1em}
+form{max-width:none;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+label{display:block;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);margin-top:1em}
+input,textarea{width:100%;font:italic 1.05rem var(--body);color:var(--blue);background:transparent;border:0;border-bottom:1px solid var(--gold);padding:.4em 0;border-radius:0}
+textarea{resize:vertical;min-height:84px}
+button{margin-top:1.4em;font:600 .8rem var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--caps);background:transparent;border:1px solid var(--gold);padding:.85em 2em .85em 2.3em;cursor:pointer}
+button:hover{background:rgba(205,232,253,.6)}
 .hp{position:absolute;left:-9999px}
 #sent{font-style:italic;color:var(--slate)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.hero .pic{max-width:320px}.hero .pic img{height:auto;min-height:0}.job.has-pic .job-main{grid-template-columns:1fr;gap:20px}}
-@media(max-width:600px){.star-a,.star-b{display:none}nav{gap:2px 22px}.duo{grid-template-columns:1fr}}
+
+/* ===== Experience: mỗi vị trí = cột trái (tên, thời gian, ảnh) + cột phải (nội dung) ===== */
+.job{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:0 var(--gap);margin:0 0 40px}
+.job+.job{border-top:1px solid rgba(185,156,84,.28);padding-top:34px}
+.job-head .pic{margin-top:18px}
+.job-head .pic img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.job-body{min-width:0}
+.job-body>ul:first-child{margin-top:.1em}
+.split{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:0 var(--gap);margin:0 0 48px}
+.sub{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--slate);margin:.6em 0 .2em}
+
+/* ===== Work ===== */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
+
+@media(max-width:900px){
+.hero,.job,.split{grid-template-columns:1fr;gap:24px}
+.hero .pic{max-width:380px}.hero .pic img{height:auto;min-height:0}
+.job-head .pic{max-width:380px}
+.job{gap:14px}
+.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.star-a,.star-b{display:none}nav{gap:2px 22px}.duo,.two{grid-template-columns:1fr}.brand{font-size:2.1rem}h2{font-size:2.1rem}}
